@@ -678,7 +678,7 @@ async function odGetToken() {
 
   var tenant    = cfg.tenant || OD_DEFAULTS.tenant;
   var clientId  = cfg.clientId;
-  var redirectUri = (window.location.protocol === 'https:') ? (window.location.origin + window.location.pathname) : 'https://pmauries-oss.github.io/CSO/evaluation_conducteur.html';
+  var redirectUri = 'https://pmauries-oss.github.io/CSO/livret_CSO_v8.html'; /* adresse unique déclarée dans Azure, commune à tous les outils CSO */
   var scopes    = 'Files.ReadWrite User.Read offline_access';
   var verifier  = _rand();
   var challenge = _b64u(await _sha256(verifier));
