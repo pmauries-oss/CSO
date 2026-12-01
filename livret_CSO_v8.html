@@ -140,16 +140,17 @@ textarea { resize: vertical; min-height: 70px; }
 }
 .sb:hover { transform:scale(1.18); filter:brightness(.92); }
 
-.smileys .sb:nth-child(1)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:#aaa; }
-.smileys .sb:nth-child(2)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:rgba(229,57,53,.5); }
-.smileys .sb:nth-child(3)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:rgba(251,140,0,.5); }
+.smileys .sb:nth-child(1)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:rgba(229,57,53,.5); }
+.smileys .sb:nth-child(2)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:rgba(255,152,0,.55); }
+.smileys .sb:nth-child(3)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:rgba(253,216,53,.7); }
 .smileys .sb:nth-child(4)::after { content:''; display:block; width:8px; height:8px; border-radius:2px; background:rgba(67,160,71,.5); }
 
-.sb.s1 { background:#333; border-color:#111; box-shadow:0 0 6px rgba(0,0,0,.4); }
+/* 1 = Rouge · 2 = Jaune orangé · 3 = Jaune · 4 = Vert */
+.sb.s1 { background:#e53935; border-color:#c62828; box-shadow:0 0 8px rgba(229,57,53,.5); }
 .sb.s1::after { display:none; }
-.sb.s2 { background:#e53935; border-color:#c62828; box-shadow:0 0 8px rgba(229,57,53,.5); }
+.sb.s2 { background:#ff9800; border-color:#ef6c00; box-shadow:0 0 8px rgba(255,152,0,.5); }
 .sb.s2::after { display:none; }
-.sb.s3 { background:#fb8c00; border-color:#e65100; box-shadow:0 0 8px rgba(251,140,0,.5); }
+.sb.s3 { background:#fdd835; border-color:#f9a825; box-shadow:0 0 8px rgba(253,216,53,.6); }
 .sb.s3::after { display:none; }
 .sb.s4 { background:#43a047; border-color:#2e7d32; box-shadow:0 0 8px rgba(67,160,71,.5); }
 .sb.s4::after { display:none; }
@@ -160,10 +161,11 @@ textarea { resize: vertical; min-height: 70px; }
   display:flex; align-items:center; justify-content:center;
   cursor:default; flex-shrink:0;
 }
-.sb-auto.s1 { background:#333; border-color:#111; }
-.sb-auto.s2 { background:#e53935; border-color:#c62828; }
-.sb-auto.s3 { background:#fb8c00; border-color:#e65100; }
+.sb-auto.s1 { background:#e53935; border-color:#c62828; }
+.sb-auto.s2 { background:#ff9800; border-color:#ef6c00; }
+.sb-auto.s3 { background:#fdd835; border-color:#f9a825; }
 .sb-auto.s4 { background:#43a047; border-color:#2e7d32; }
+.smiley-cell > .sb-auto, .smiley-cell > .sb-none { margin:0 auto; }
 .sb-none    { width:26px; height:26px; border-radius:6px; border:2px dashed #ccc; background:#f5f5f5; display:flex; align-items:center; justify-content:center; font-size:11px; color:#aaa; }
 
 .nr-cell { text-align:center; }
@@ -643,6 +645,10 @@ textarea { resize: vertical; min-height: 70px; }
 
   <div class="card">
     <div class="card-title">📝 Observations finales du jury</div>
+    <div class="gen-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <button type="button" class="btn btn-secondary" onclick="proposeJuryComment()" style="padding:7px 14px;font-size:12px;">✨ Proposer un commentaire</button>
+      <span style="font-size:11px;color:#888;">Rédigé d'après le diagnostic, la progression J1 → J3, le module 2 et la décision du jury — modifiable ensuite.</span>
+    </div>
     <div class="form-group">
       <textarea id="j_obs" rows="4" placeholder="Commentaires, recommandations, points de vigilance pour la suite..."></textarea>
     </div>
@@ -1319,9 +1325,9 @@ function buildDay(day) {
 
     +'<div class="legend">'
     +'<span style="font-size:11px;font-weight:bold;color:#888;margin-right:4px;">LÉGENDE :</span>'
-    +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#2a2a2a;border:2px solid #777;vertical-align:middle;margin-right:3px;"></span> Insuffisant</span>'
-    +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e53935;vertical-align:middle;margin-right:3px;"></span> À améliorer</span>'
-    +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#fb8c00;vertical-align:middle;margin-right:3px;"></span> Assez bon</span>'
+    +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e53935;vertical-align:middle;margin-right:3px;"></span> Insuffisant</span>'
+    +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#ff9800;vertical-align:middle;margin-right:3px;"></span> À améliorer</span>'
+    +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#fdd835;vertical-align:middle;margin-right:3px;"></span> Assez bon</span>'
     +'<span class="li"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#43a047;vertical-align:middle;margin-right:3px;"></span> Très bien</span>'
     +'<span class="li" style="margin-left:8px;"><span style="background:rgba(144,202,249,.2);color:#90caf9;border-radius:4px;padding:1px 7px;font-weight:bold;">S</span> Stagiaire</span>'
     +'<span class="li"><span style="background:rgba(255,204,128,.2);color:#ffcc80;border-radius:4px;padding:1px 7px;font-weight:bold;">F</span> Formateur</span>'
@@ -1340,6 +1346,11 @@ function buildDay(day) {
     +'</table></div>'
 
     +'<div class="card"><div class="card-title">📝 Observations du formateur</div>'
+    +(hasFormateur
+      ? '<div class="gen-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">'
+        +'<button type="button" class="btn btn-secondary" onclick="proposeDayComment(\''+day.id+'\')" style="padding:7px 14px;font-size:12px;">✨ Proposer un commentaire</button>'
+        +'<span style="font-size:11px;color:#888;">Rédigé d\'après les notes formateur de la séquence — modifiable ensuite.</span></div>'
+      : '')
     +'<div class="form-group">'
     +'<textarea id="obs_form_'+day.id+'" placeholder="Points positifs, axes d\'amélioration..."></textarea>'
     +'</div></div>'
@@ -1831,6 +1842,155 @@ function refreshBilan() {
 }
 
 /* ============================================================
+   PROPOSITIONS DE COMMENTAIRES (journées + jury)
+   ============================================================ */
+var COMMENT_TXT = {
+  c_prise:      { n:'la prise en compte du véhicule',                              c:'reprendre la découverte de l\'engin (commandes, fonctionnement, dimensions) avant le départ' },
+  c_install:    { n:'l\'installation au poste de commande',                        c:'soigner les réglages du poste (siège, rétroviseurs, ceinture) avant chaque départ' },
+  c_posture:    { n:'la posture du conducteur (confiance et gestion des émotions)', c:'gagner en sérénité au volant, notamment en situation d\'urgence, en verbalisant ses actions' },
+  c_traje_voie: { n:'le choix des trajectoires et le positionnement sur la voie',  c:'travailler l\'anticipation des trajectoires et le placement sur la chaussée' },
+  c_allure:     { n:'l\'adaptation de l\'allure à la situation',                   c:'adapter davantage la vitesse aux conditions (météo, obstacles, circulation)' },
+  c_gabarit:    { n:'l\'appréciation du gabarit',                                  c:'reprendre les repères de gabarit lors des passages étroits et des manœuvres' },
+  c_souple:     { n:'la souplesse de conduite lors du transport de victime',       c:'gagner en souplesse (freinages, accélérations, virages) pour le confort de la victime' },
+  c_guideur:    { n:'le guidage en tant que guideur',                              c:'revoir les gestes conventionnels et le placement du guideur' },
+  c_guide:      { n:'la conduite sous guidage',                                    c:'mieux suivre les indications du guideur et garder le contact visuel avec lui' },
+  c_code_sp:    { n:'l\'application du code de la route spécifique SP',            c:'revoir les règles spécifiques aux véhicules SP et les notes de service' },
+  c_code_civil: { n:'le respect du code de la route',                              c:'renforcer le respect du code de la route en toutes circonstances' }
+};
+var DIAG_TXT = {
+  diag_prise:    { n:'la prise en main du véhicule (installation au poste comprise)', c:'reprendre la prise en main de l\'engin et les réglages du poste avant chaque départ' },
+  diag_posture:  { n:'la posture du conducteur',                                   c:'travailler la confiance et la gestion du stress au volant' },
+  diag_gabarit:  { n:'l\'appréciation du gabarit et des trajectoires',             c:'consolider les repères de gabarit et l\'anticipation des trajectoires' },
+  diag_conduite: { n:'la conduite opérationnelle (allure, souplesse, guidage)',    c:'adapter l\'allure, gagner en souplesse et revoir le guidage' },
+  diag_code:     { n:'le respect du code de la route',                             c:'revoir le code de la route et les règles spécifiques aux véhicules SP' }
+};
+
+function joinFr(arr){ if(arr.length<=1) return arr.join(''); return arr.slice(0,-1).join(', ')+' et '+arr[arr.length-1]; }
+function capFirst(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function frNum(x){ return x.toFixed(1).replace('.',','); }
+
+/* Phrases communes à partir de groupes de niveaux {1:[],2:[],3:[],4:[]} */
+function levelSentences(groups){
+  var L=[];
+  if (groups[4].length) L.push('Points forts : '+joinFr(groups[4])+(groups[4].length>1?' sont maîtrisés.':' est maîtrisé.'));
+  if (groups[3].length) L.push(capFirst(joinFr(groups[3]))+(groups[3].length>1?' sont acquis mais restent à consolider.':' est acquis mais reste à consolider.'));
+  if (groups[2].length) L.push('À améliorer : '+joinFr(groups[2])+'.');
+  if (groups[1].length) L.push('Insuffisant : '+joinFr(groups[1])+(groups[1].length>1?' ne sont pas maîtrisés à ce stade.':' n\'est pas maîtrisé à ce stade.'));
+  return L;
+}
+
+function buildDayComment(dayId){
+  var groups={1:[],2:[],3:[],4:[]}, nr=[], weak=[], sum=0, n=0, gapSum=0, gapN=0;
+  COMPS.forEach(function(c){
+    if (c.id==='c_cabine') return;
+    var t=COMMENT_TXT[c.id]; if(!t) return;
+    if (NR[dayId][c.id]) { nr.push(t.n); return; }
+    var rec=R[dayId][c.id]||{}, v=rec.form;
+    if (typeof v!=='number') return;
+    groups[v].push(t.n); sum+=v; n++;
+    if (v<=2) weak.push(t.c);
+    if (typeof rec.stag==='number'){ gapSum+=rec.stag-v; gapN++; }
+  });
+  var cab = R[dayId].c_cabine && R[dayId].c_cabine.form;
+  if (!n && !cab) return null;
+
+  var L=levelSentences(groups);
+  if (cab==='oui') L.push('La sécurité en cabine est respectée.');
+  if (cab==='non') L.push('La sécurité en cabine n\'est pas respectée : point de vigilance prioritaire.');
+  if (nr.length) L.push('Non évalué sur cette séquence : '+joinFr(nr)+'.');
+  if (gapN){
+    var g=gapSum/gapN;
+    if (g>0.5) L.push('Auto-évaluation : le stagiaire a tendance à surestimer son niveau par rapport à l\'appréciation du formateur.');
+    else if (g<-0.5) L.push('Auto-évaluation : le stagiaire se montre plus sévère que le formateur sur sa propre conduite.');
+    else L.push('L\'auto-évaluation du stagiaire est cohérente avec l\'appréciation du formateur.');
+  }
+  if (weak.length) L.push('Pistes de travail : '+weak.join(' ; ')+'.');
+
+  var a = n ? sum/n : null, concl;
+  if (groups[1].length || cab==='non') concl='Des difficultés importantes sont relevées sur cette séquence ; elles devront être retravaillées en priorité.';
+  else if (a!==null && a>=3.5 && !groups[2].length) concl='Très bonne séquence : conduite maîtrisée et sécurisée.';
+  else if (a!==null && a>=2.75) concl='Séquence satisfaisante dans l\'ensemble ; les points relevés sont à consolider.';
+  else if (a!==null) concl='Séquence encore fragile : les points relevés doivent faire l\'objet d\'un travail spécifique.';
+  if (concl) L.push(concl);
+  return L.join('\n');
+}
+
+function dayGroupAvg(dayIds){
+  var v=[];
+  dayIds.forEach(function(d){
+    COMPS.forEach(function(c){
+      if (c.id==='c_cabine' || NR[d][c.id]) return;
+      var x=R[d][c.id] && R[d][c.id].form;
+      if (typeof x==='number') v.push(x);
+    });
+  });
+  return avg(v);
+}
+
+function buildJuryComment(){
+  var groups={1:[],2:[],3:[],4:[]}, weak=[], sum=0, n=0;
+  DIAG_COMPS.forEach(function(c){
+    if (c.id==='diag_secu' || NR.diag[c.id]) return;
+    var t=DIAG_TXT[c.id]; if(!t) return;
+    var v=R.diag[c.id] && R.diag[c.id].form;
+    if (typeof v!=='number'){ var a=calcSynthAvg(c); if(a!==null) v=Math.min(4,Math.max(1,Math.round(a))); }
+    if (typeof v!=='number') return;
+    groups[v].push(t.n); sum+=v; n++;
+    if (v<=2) weak.push(t.c);
+  });
+
+  /* Sécurité cabine : décision finale sinon relevés des journées */
+  var cab = R.diag.diag_secu && R.diag.diag_secu.form;
+  if (!cab){
+    var oui=0, non=0;
+    SYNTH_DAYS.forEach(function(d){ var x=R[d].c_cabine && R[d].c_cabine.form; if(x==='oui')oui++; else if(x==='non')non++; });
+    if (non) cab='non'; else if (oui) cab='oui';
+  }
+
+  var j1=dayGroupAvg(['j1m','j1s']), j3=dayGroupAvg(['j3m','j3s']);
+  if (!n && !cab && j1===null && j3===null && !JU && MOD2===null) return null;
+
+  var L=[];
+  var nom=((document.getElementById('f_prenom')||{}).value||'').trim();
+  L.push((nom?nom+' a':'Le stagiaire a')+' suivi le module de Conduite en Situation Opérationnelle.');
+  L=L.concat(levelSentences(groups));
+  if (cab==='oui') L.push('La sécurité en cabine a été respectée tout au long du stage.');
+  if (cab==='non') L.push('La sécurité en cabine n\'a pas toujours été respectée : point de vigilance prioritaire.');
+  if (j1!==null && j3!==null){
+    var d=j3-j1;
+    if (d>0.3) L.push('Progression nette entre le jour 1 et le jour 3 ('+frNum(j1)+' → '+frNum(j3)+'/4).');
+    else if (d<-0.3) L.push('Baisse du niveau entre le jour 1 et le jour 3 ('+frNum(j1)+' → '+frNum(j3)+'/4) : un suivi renforcé est conseillé.');
+    else L.push('Niveau stable entre le jour 1 et le jour 3 ('+frNum(j3)+'/4).');
+  }
+  if (MOD2===true)  L.push('Les 150 km de conduite tutorée (module 2) sont réalisés.');
+  if (MOD2===false) L.push('Les 150 km de conduite tutorée (module 2) ne sont pas encore réalisés.');
+  if (weak.length) L.push('Points de vigilance pour la suite : '+weak.join(' ; ')+'.');
+
+  if (JU==='v')       L.push('Au vu de ces éléments, le jury prononce la validation du module CSO.');
+  else if (JU==='a1') L.push('Au vu de ces éléments, le jury oriente vers un rattrapage : perfectionnement tutoré en caserne sur les points relevés, avant une nouvelle évaluation.');
+  else if (JU==='a2') L.push('Au vu de ces éléments, le jury prononce l\'ajournement : le stagiaire devra refaire les jours 1 et 3 du module.');
+  else {
+    var a = n ? sum/n : null;
+    if (groups[1].length || cab==='non') L.push('Le niveau attendu n\'est pas atteint en l\'état.');
+    else if (a!==null && a>=3 && !groups[2].length) L.push('Le niveau attendu est atteint.');
+    else if (a!==null) L.push('Le niveau est proche de l\'attendu ; les points relevés restent à consolider.');
+  }
+  return L.join('\n');
+}
+
+function fillProposal(textareaId, txt){
+  if (!txt){ toast('Notez au moins une compétence avant de demander une proposition.','err'); return; }
+  var ta=document.getElementById(textareaId); if(!ta) return;
+  if (ta.value.trim() && !confirm('Remplacer le texte déjà saisi par la proposition ?')) return;
+  ta.value=txt;
+  ta.style.height='auto'; ta.style.height=Math.max(100, ta.scrollHeight+4)+'px';
+  scheduleAutoSave();
+  toast('✍️ Commentaire proposé — vous pouvez le modifier librement.','ok');
+}
+function proposeDayComment(dayId){ fillProposal('obs_form_'+dayId, buildDayComment(dayId)); }
+function proposeJuryComment(){ fillProposal('j_obs', buildJuryComment()); }
+
+/* ============================================================
    JURY
    ============================================================ */
 function pickJury(v){
@@ -2199,7 +2359,7 @@ async function printTab(tabId) {
   clone.querySelectorAll('.nr-btn:not(.active)').forEach(function(el){
     el.style.display='none';
   });
-  clone.querySelectorAll('.btn-row,.sig-btn,.photo-btns,.sig-placeholder').forEach(function(el){
+  clone.querySelectorAll('.btn-row,.gen-row,.sig-btn,.photo-btns,.sig-placeholder').forEach(function(el){
     el.style.display='none';
   });
   /* Copier les valeurs des inputs/textareas/selects */
@@ -2307,7 +2467,7 @@ function cloneForPdf(source) {
   clone.insertBefore(styleEl, clone.firstChild);
 
   /* Cacher boutons nav/NR inactifs */
-  clone.querySelectorAll('.btn-row,.sig-btn,.photo-btns,.sig-placeholder').forEach(function(el){
+  clone.querySelectorAll('.btn-row,.gen-row,.sig-btn,.photo-btns,.sig-placeholder').forEach(function(el){
     el.style.display='none';
   });
   clone.querySelectorAll('.nr-btn.active').forEach(function(el){
@@ -2379,7 +2539,7 @@ function cloneForPdf(source) {
 
   /* Remplacer chaque bouton smiley par un div coloré plein — garanti visible par html2canvas */
   var smColors = {
-    s1: '#333333', s2: '#e53935', s3: '#fb8c00', s4: '#2e7d32'
+    s1: '#e53935', s2: '#ff9800', s3: '#fdd835', s4: '#43a047'
   };
   clone.querySelectorAll('.sb, .sb-auto').forEach(function(el) {
     var matched = null;
