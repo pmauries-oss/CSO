@@ -74,7 +74,7 @@
   .section-count { margin-left: auto; font-size: 12px; color: var(--gris-moyen); letter-spacing: .05em; }
 
   /* CARTES LIVRETS */
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .card {
     --accent: var(--rouge);
     position: relative; overflow: hidden;
@@ -95,6 +95,7 @@
   .card:hover { transform: translateY(-4px); border-color: var(--accent);
     box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 1px var(--accent); }
   .card.bleu { --accent: var(--bleu); }
+  .card.or   { --accent: var(--or); }
 
   .card-top { display: flex; align-items: center; gap: 14px; }
   .card-icon {
@@ -185,15 +186,15 @@
     <div class="kicker">Formation conducteurs · SDIS 38</div>
     <h1>Livrets <span>CSO</span></h1>
     <p>Livrets d'évaluation numériques de la Conduite en Situation Opérationnelle.
-       Choisissez le livret correspondant au public en formation.</p>
+       Choisissez l'outil correspondant au public et au type d'évaluation.</p>
   </div>
 </header>
 
 <main>
 
   <div class="section-header">
-    <span class="section-title">🏛️ Livrets d'évaluation</span>
-    <span class="section-count">2 livrets</span>
+    <span class="section-title">🏛️ Outils d'évaluation</span>
+    <span class="section-count">3 outils</span>
   </div>
 
   <div class="cards">
@@ -235,6 +236,25 @@
         <span class="card-btn">Ouvrir <span>→</span></span>
       </div>
     </a>
+
+    <a class="card or" href="evaluation_conducteur.html" data-big="DC">
+      <div class="card-top">
+        <div class="card-icon">📝</div>
+        <div>
+          <span class="card-tag">Évaluation ponctuelle</span>
+          <div class="card-title">Diagnostic de conduite</div>
+        </div>
+      </div>
+      <div class="card-desc">Diagnostic d'un conducteur par un formateur en une séance : grille de compétences, commentaire proposé automatiquement, décision et fiche PDF d'une page.</div>
+      <div class="timeline">
+        <span class="step">Identité</span><span class="step">Évaluation</span>
+        <span class="step fin">Décision</span><span class="step fin">Fiche PDF</span>
+      </div>
+      <div class="card-foot">
+        <span class="card-meta">1 séance · 12 compétences</span>
+        <span class="card-btn">Ouvrir <span>→</span></span>
+      </div>
+    </a>
   </div>
 
   <div class="section-header" style="margin-top:2.75rem;">
@@ -244,8 +264,8 @@
   <div class="howto">
     <div class="how">
       <div class="how-num">Étape 1</div>
-      <div class="how-title">Ouvrir le livret</div>
-      <div class="how-desc">Choisissez le livret adapté au stagiaire et complétez l'onglet Identité.</div>
+      <div class="how-title">Ouvrir l'outil</div>
+      <div class="how-desc">Choisissez l'outil adapté au conducteur évalué et complétez l'onglet Identité.</div>
     </div>
     <div class="how">
       <div class="how-num">Étape 2</div>
